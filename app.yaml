@@ -6,6 +6,10 @@ debug: true
 scaling:
   mode: single_concurrency
 
+locality:
+  regions:
+    - fr-roub1
+
 env:
   APP_ENV: production
   APP_DEBUG: "true"
