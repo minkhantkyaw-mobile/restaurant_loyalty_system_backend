@@ -1,3 +1,6 @@
+# Used only if Wasmer/Depot builds with this Dockerfile.
+# If Wasmer Git autobuild ignores it and runs "composer install" with an empty /app,
+# prefer CLI deploy: ./scripts/wasmer-prepare.sh && wasmer deploy
 FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y \
@@ -15,9 +18,14 @@ RUN apt-get update && apt-get install -y \
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
+
+# Copy first — never run composer before this
+COPY composer.json composer.lock ./
+COPY package.json package-lock.json ./
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
+RUN test -f composer.json \
+    && composer install --no-dev --optimize-autoloader --no-interaction \
     && npm ci \
     && npm run build \
     && php artisan storage:link || true \
