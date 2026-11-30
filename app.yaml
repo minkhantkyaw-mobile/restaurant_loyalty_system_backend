@@ -3,6 +3,10 @@ name: restaurant-loyalty
 package: .
 debug: true
 
+# PHP built-in server is single-threaded — required on Wasmer Edge
+scaling:
+  mode: single_concurrency
+
 env:
   APP_ENV: production
   APP_DEBUG: "true"
