@@ -1,6 +1,5 @@
 <?php
 
-use App\Support\WasmerBootstrap;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
@@ -24,10 +23,5 @@ require __DIR__.'/../vendor/autoload.php';
 // Bootstrap Laravel and handle the request...
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
-
-// Ensure MySQL tables exist on Wasmer (sessions, users, etc.)
-$app->booted(function () {
-    WasmerBootstrap::migrateIfNeeded();
-});
 
 $app->handleRequest(Request::capture());

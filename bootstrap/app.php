@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\SetupController;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -10,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            // No session middleware — works before migrations create sessions table
+            Route::get('/setup/migrate', [SetupController::class, 'migrate']);
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
