@@ -3,9 +3,8 @@ name: restaurant-loyalty
 package: .
 debug: true
 
-# DB_* secrets are injected by Wasmer when a MySQL database is attached.
-# Map DB_NAME -> DB_DATABASE for Laravel in the dashboard if needed:
-# DB_DATABASE = ${DB_NAME}  (or set DB_DATABASE to the same value as DB_NAME)
+jobs:
+  start: php -S 0.0.0.0:8080 -t public
 
 capabilities:
   database:
