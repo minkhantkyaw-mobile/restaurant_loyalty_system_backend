@@ -1,6 +1,6 @@
 [package]
 name = "restaurant-loyalty"
-version = "0.1.0"
+version = "0.1.1"
 description = "Restaurant Point System Laravel backend"
 
 [dependencies]
@@ -8,7 +8,6 @@ description = "Restaurant Point System Laravel backend"
 
 [fs]
 "/app/" = "."
-"/config" = "config/php"
 
 [[command]]
 name = "run"
@@ -16,4 +15,3 @@ module = "php/php:php"
 runner = "wasi"
 [command.annotations.wasi]
 main-args = ["-t", "/app/public", "-S", "localhost:8080"]
-env = ["PHPRC=/config/"]
