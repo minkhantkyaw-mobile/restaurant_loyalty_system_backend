@@ -1,7 +1,7 @@
 kind: wasmer.io/App.v0
 name: restaurant-loyalty
 package: .
-debug: false
+debug: true
 
 # DB_* secrets are injected by Wasmer when a MySQL database is attached.
 # Map DB_NAME -> DB_DATABASE for Laravel in the dashboard if needed:
